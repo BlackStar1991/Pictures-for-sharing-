@@ -1,0 +1,14 @@
+*.log
+
+debug.log___jb_old___
+
+.idea/*
+.idea/vcs.xml
+node_modules/
+.env
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+cache/*
