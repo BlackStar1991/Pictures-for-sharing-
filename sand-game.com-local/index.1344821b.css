@@ -1,0 +1,503 @@
+:root{
+  --paper:#eee3c8;--ink:#f2eee7;--panel:rgba(20,25,31,.78);--line:rgba(235,230,215,.52);
+  --banner-h:36px;--blue:#2b6586;--red:#6d2b29;--brown:#725632;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#020817;color:var(--ink);overflow-x:hidden}
+html{scroll-behavior:auto}
+body{font-family:"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;font-stretch:condensed}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.hidden{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+
+/* Live-site warning strip */
+.top-banner{position:relative;z-index:12;min-height:var(--banner-h);display:flex;align-items:center;justify-content:center;padding:7px 18px;background:#343129;color:#ddd8cf;text-align:center;font-size:13px;font-weight:700;line-height:1.05;letter-spacing:-.01em}
+
+/* The original bundle creates this smooth-scroll shell. */
+.ScrollSmoother-wrapper{position:relative;z-index:3;width:100%}
+.content_wrapper{position:relative;width:100%;overflow:visible}
+
+/* Scroll-driven image sequence. Keep 3360:1440 aspect ratio and crop like background-size:cover. */
+#frame-sequence{position:fixed;z-index:0;left:50%;top:0;height:100vh;width:auto;min-width:100vw;transform:translateX(-50%);pointer-events:none;background:#07142a;transition:opacity .35s ease}
+.frame-mid,.frame-end{display:none;position:fixed;z-index:0;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat;pointer-events:none}
+
+/* intro placeholders required by the recovered production JS */
+.pc-video,.start-video-stub{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
+.logading{position:fixed;z-index:1000;inset:0;background:#050505;pointer-events:none;opacity:1;transition:opacity .65s ease .2s}
+.logading:after{content:"SAND";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 clamp(46px,8vw,120px)/1 Impact,"Arial Narrow",sans-serif;letter-spacing:.08em;color:#d7c39a;opacity:.17}
+.logading.ready{opacity:0}
+
+/* language switch */
+.lang{position:fixed;z-index:50;right:16px;top:calc(var(--banner-h) + 8px);opacity:0;transform:translateY(-8px);transition:opacity .35s ease,transform .35s ease}
+.lang.active{opacity:1;transform:none}
+.lang-wrap{display:flex;gap:8px;padding:0}
+.lang-btn{min-width:40px;padding:4px 9px;border:1px solid rgba(255,255,255,.75);border-radius:5px;background:rgba(15,14,13,.86);color:#fff;text-align:center;font-size:17px;line-height:1.05;text-transform:lowercase;box-shadow:0 1px 2px #0006}
+.lang-btn.active{background:#f0eee8;color:#171717;border-color:#fff}
+.lang-btn:focus-visible,.button:focus-visible,.social-icons a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+
+/* hero */
+.screen_first{position:relative;z-index:4;height:calc(100vh - var(--banner-h));min-height:620px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px 90px;text-align:center;outline:none}
+.screen_first:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(0,0,0,.08),rgba(0,0,0,0) 55%,rgba(0,0,0,.18));pointer-events:none}
+.logo{width:min(460px,38vw);margin:0 0 26px;transition:opacity .65s ease,transform .65s ease;transform:scale(.985)}
+.logo:not(.hidden){transform:scale(1)}
+.logo img{width:100%;height:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.28))}
+.buttons_wrapper{display:flex;align-items:stretch;justify-content:center;gap:44px;flex-wrap:wrap}
+.button{--btn:#5b4a32;position:relative;isolation:isolate;min-width:136px;min-height:74px;display:flex;align-items:center;justify-content:center;padding:18px 24px;background:color-mix(in srgb,var(--btn) 78%,transparent);border:1px solid rgba(240,235,220,.5);color:white;font-family:Impact,"Arial Narrow",sans-serif;font-size:19px;font-weight:400;line-height:1;text-transform:uppercase;letter-spacing:.015em;opacity:0;transform:translateY(15px);transition:opacity .42s ease,transform .42s ease,filter .2s ease,background .2s ease;text-shadow:0 2px 2px #0008}
+.button.active{opacity:1;transform:none}
+.button_youtube{--btn:var(--brown)}.button_alpha{--btn:var(--red)}.button_steam{--btn:var(--blue)}
+.button:hover{filter:brightness(1.22)}
+.button svg{display:none}
+.button_hover{position:absolute;z-index:-1;inset:0;opacity:0;background:rgba(255,255,255,.12);transition:opacity .2s ease}.button:hover .button_hover{opacity:1}
+.lines_top,.lines_bottom,.lines_left,.lines_right{position:absolute;pointer-events:none;background:rgba(232,227,211,.42)}
+.lines_top,.lines_bottom{left:-36px;right:-36px;height:1px}.lines_top{top:-1px}.lines_bottom{bottom:-1px}
+.lines_left,.lines_right{top:-22px;bottom:-22px;width:1px}.lines_left{left:-1px}.lines_right{right:-1px}
+
+.social-icons{display:flex;align-items:center;justify-content:center;gap:15px;margin-top:40px;color:#e8e5db;opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease}
+.social-icons.active{opacity:.9;transform:none}
+.social-icons a{width:32px;height:38px;display:grid;place-items:center;transition:opacity .2s ease,transform .2s ease}
+.social-icons a:hover{opacity:.65;transform:translateY(-2px)}
+.social-icons svg{max-width:29px;max-height:29px}
+.social-icons .path{stroke:currentColor;fill:none;transition:stroke-dashoffset .8s ease}
+.social-icons.active .path{stroke-dashoffset:0!important}
+
+.scroll-needed{position:fixed;z-index:30;left:50%;bottom:18px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:#d1a35d;font:18px/1 Impact,"Arial Narrow",sans-serif;text-shadow:0 1px 2px #000;transition:opacity .3s ease}
+.scroll-needed .arrow{width:1px;height:34px;background:linear-gradient(to bottom,#d6a457,transparent);position:relative}
+.scroll-needed .arrow:after{content:"";position:absolute;left:-4px;bottom:1px;width:8px;height:8px;border-right:1px solid #d6a457;border-bottom:1px solid #d6a457;transform:rotate(45deg)}
+
+/* content over the animated background */
+.screen_content{position:relative;z-index:5;max-width:1660px;margin:0 auto;padding:60px 34px 80px;transition:opacity .35s ease}
+.screen_content.hidden{opacity:0;visibility:hidden}
+.content-box{position:relative;height:690px;margin:0 auto -105px;opacity:1}
+.content-box:last-child{margin-bottom:0}
+.text-box,.img-box{position:absolute}
+.img-box{z-index:1;width:58%;height:420px;opacity:0;transition:opacity .7s ease;will-change:transform}
+.content-box.show .img-box{opacity:1}
+.img-box_body{width:100%;height:100%;background-position:center;background-size:cover;background-repeat:no-repeat;clip-path:polygon(1.5% 6%,7% 2%,18% 3%,28% 0,42% 2%,56% 0,67% 2.2%,79% 1%,91% 4%,98% 1.5%,99% 12%,97% 27%,100% 39%,98% 52%,100% 69%,97% 82%,99% 94%,90% 98%,76% 96%,65% 100%,51% 97%,38% 99%,26% 96%,12% 99%,3% 94%,1% 78%,3% 64%,0 51%,2% 37%,0 22%);filter:saturate(.96) contrast(1.02)}
+.text-box{z-index:2;width:48%;padding:38px 38px 34px;background:linear-gradient(135deg,rgba(38,43,51,.92),rgba(28,31,38,.77));border:1px solid rgba(224,220,207,.34);box-shadow:0 16px 40px rgba(0,0,0,.18);opacity:0;transition:opacity .55s ease,transform .7s cubic-bezier(.2,.7,.1,1)}
+.text-box.active{opacity:1;transform:none!important}
+.content-box:nth-child(odd) .text-box{transform:translateX(-70px)}
+.content-box:nth-child(even) .text-box{transform:translateX(70px)}
+.text-box h2{margin:0 0 20px;color:#fff;font:400 clamp(27px,2.25vw,40px)/.98 Impact,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.012em}
+.text-box p{margin:0 0 15px;color:#f0efeb;font-size:18px;font-weight:700;line-height:1.18;letter-spacing:-.025em;text-shadow:0 1px 1px rgba(0,0,0,.32)}
+.text-box p:last-of-type{margin-bottom:0}
+.text-box .lines_top,.text-box .lines_bottom{left:-24px;right:-34px}.text-box .lines_left,.text-box .lines_right{top:-18px;bottom:-18px}
+
+/* alternating composition, close to production screenshots */
+.game .text-box{left:2.5%;top:22px;width:44%}.game .img-box{right:3%;top:0;width:52%;height:410px}
+.world .img-box{left:-2%;top:145px;width:55%;height:450px}.world .text-box{right:2.5%;top:180px;width:43%}
+.walkers .text-box{left:10%;top:70px;width:44%}.walkers .img-box{right:1%;top:85px;width:50%;height:420px}
+.text4 .img-box{left:1%;top:100px;width:53%;height:470px}.text4 .text-box{right:1.5%;top:130px;width:44%}
+
+/* subtle technical decorations */
+.decor_top{position:absolute;left:38%;top:-42px;width:260px;height:42px;border-top:1px dashed rgba(235,230,215,.4);border-left:1px dashed rgba(235,230,215,.35)}
+.decor_side{position:absolute;right:-62px;top:36px;width:62px;height:210px;border-top:1px dashed rgba(235,230,215,.45);border-right:1px dashed rgba(235,230,215,.4)}
+.decor_circle{position:absolute;left:-118px;top:-54px;width:150px;height:150px;opacity:.52;pointer-events:none}
+.decor_circle-small,.decor_circle-mid,.decor_circle-large{position:absolute;border:1px dashed rgba(235,230,215,.52);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.decor_circle-small{width:34px;height:34px}.decor_circle-mid{width:72px;height:72px}.decor_circle-large{width:126px;height:126px}
+.decor_circle-line{position:absolute;left:50%;top:-24px;width:1px;height:102px;background:rgba(235,230,215,.6);transform-origin:50% 100%}
+
+/* Ukraine support ribbon from production */
+.prapor{position:fixed;z-index:24;right:0;bottom:10px;width:170px;height:64px;background:linear-gradient(to bottom,#1779af 0 50%,#e2b82e 50% 100%);opacity:.8;clip-path:polygon(10% 7%,100% 0,100% 100%,0 94%);box-shadow:-8px 4px 22px rgba(0,0,0,.2);transition:opacity .3s ease}
+.prapor:hover{opacity:1}
+
+/* Last scroll target itself. Overlay UI lives outside ScrollSmoother, matching original DOM. */
+.screen_last{position:relative;height:100vh;min-height:650px;outline:none}
+.screen_last__out-box{position:fixed;z-index:25;left:50%;transform:translateX(-50%);width:min(1000px,94vw);display:flex;flex-direction:column;align-items:center;transition:opacity .45s ease,visibility .45s ease}
+.screen_last__out-box.logo-wrapper{top:15vh;height:74vh;justify-content:space-between;pointer-events:none}
+#logo-video{width:min(760px,65vw);height:auto;mix-blend-mode:screen;filter:brightness(1.15) contrast(1.05);pointer-events:none}
+.screen_last__logo{display:flex;align-items:center;justify-content:center;gap:44px;width:100%;padding-bottom:2vh}
+.screen_last__logo a{pointer-events:auto}
+.screen_last__logo img{height:58px;width:auto;max-width:230px;filter:brightness(0) invert(1);opacity:.75}
+.screen_last__out-box.for-buttons{top:64vh}
+.screen_last__out-box.for-buttons .buttons_wrapper{gap:44px}
+.screen_last__out-box.for-buttons .button{min-width:150px}
+.ScrollSmoother-wrapper.back:after{content:"";position:fixed;z-index:1;inset:0;background:linear-gradient(to bottom,rgba(2,7,21,.22),rgba(2,7,21,.02));pointer-events:none}
+
+@media (max-width:1100px){
+  .text-box p{font-size:16px}.content-box{height:650px;margin-bottom:-80px}.text-box{padding:30px}
+  .game .text-box,.walkers .text-box{left:2%;width:48%}.game .img-box,.walkers .img-box{right:-4%;width:57%}
+  .world .text-box,.text4 .text-box{right:1%;width:47%}.world .img-box,.text4 .img-box{left:-5%;width:58%}
+}
+
+@media (max-width:760px){
+  :root{--banner-h:54px}
+  .top-banner{padding:7px 70px 7px 10px;font-size:10px;line-height:1.12;justify-content:flex-start;text-align:left}
+  .lang{right:8px;top:8px}
+  .lang-wrap{gap:5px}.lang-btn{min-width:31px;padding:4px 6px;font-size:13px}
+  #frame-sequence{height:100vh;width:auto;min-width:0;max-width:none}
+  .screen_first{height:calc(100svh - var(--banner-h));min-height:560px;padding:30px 12px 72px;justify-content:flex-end}
+  .logo{width:min(410px,82vw);margin-bottom:24px}
+  .buttons_wrapper{gap:12px;width:100%;flex-wrap:nowrap}
+  .button{flex:1 1 0;min-width:0;min-height:54px;padding:12px 7px;font-size:13px}
+  .lines_top,.lines_bottom{left:-9px;right:-9px}.lines_left,.lines_right{top:-10px;bottom:-10px}
+  .social-icons{margin-top:25px;gap:7px}.social-icons a{width:27px;height:31px}.social-icons svg{max-width:24px;max-height:24px}
+  .scroll-needed{font-size:15px;bottom:10px}
+  .prapor{width:90px;height:38px;bottom:4px}
+  .screen_content{padding:36px 12px 60px}
+  .content-box{height:auto;min-height:760px;margin:0 0 -50px;display:flex;flex-direction:column;justify-content:center}
+  .img-box,.text-box,.game .img-box,.game .text-box,.world .img-box,.world .text-box,.walkers .img-box,.walkers .text-box,.text4 .img-box,.text4 .text-box{position:relative;left:auto;right:auto;top:auto;width:100%}
+  .img-box,.game .img-box,.world .img-box,.walkers .img-box,.text4 .img-box{height:47vw;min-height:235px;order:1}
+  .text-box,.game .text-box,.world .text-box,.walkers .text-box,.text4 .text-box{width:calc(100% - 18px);margin:-26px 9px 0;padding:24px 20px;order:2;background:rgba(25,30,38,.9)}
+  .text-box h2{font-size:27px;margin-bottom:13px}.text-box p{font-size:14px;line-height:1.25;margin-bottom:10px}
+  .content-box:nth-child(odd) .text-box,.content-box:nth-child(even) .text-box{transform:translateY(40px)}
+  .decor_circle,.decor_side,.decor_top{display:none}
+  .screen_last{height:100svh;min-height:600px}
+  .screen_last__out-box.logo-wrapper{top:17svh;height:70svh}
+  #logo-video{width:95vw}
+  .screen_last__logo{gap:18px;flex-wrap:wrap}.screen_last__logo img{height:34px;max-width:145px}
+  .screen_last__out-box.for-buttons{top:62svh;width:96vw}.screen_last__out-box.for-buttons .buttons_wrapper{gap:10px}.screen_last__out-box.for-buttons .button{min-width:0}
+}
+
+@media (max-width:430px){
+  .social-icons{display:none}.screen_first{padding-bottom:82px}.button{font-size:11px;padding-inline:4px}
+  .content-box{min-height:690px}.text-box p{font-size:13px}.text-box h2{font-size:24px}
+  .screen_last__logo img{height:30px;max-width:128px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+
+
+/* === Fidelity v7: production interaction model === */
+
+/* ScrollSmoother owns positioning at runtime. Do NOT push it behind the page on the
+   final scene; that broke upward scrolling in v6. */
+.ScrollSmoother-wrapper{z-index:3;}
+.ScrollSmoother-wrapper.back{z-index:3!important;}
+.ScrollSmoother-wrapper.back::after{content:none!important;display:none!important;}
+.content_wrapper{min-height:100vh;overflow:visible;}
+
+/* Sequence geometry used by the production desktop capture: preserve 3360:1440 and
+   fit viewport height. Side bars on very wide/short viewports are intentional. */
+#frame-sequence{
+  position:fixed!important;z-index:0!important;left:50%!important;top:0!important;
+  height:100vh!important;width:auto!important;min-width:0!important;max-width:none!important;
+  transform:translateX(-50%)!important;object-fit:initial!important;background:#020817!important;
+  pointer-events:none!important;transition:opacity .3s ease!important;
+}
+.frame-mid,.frame-end{position:fixed;z-index:0;inset:0;background-position:center;background-size:auto 100%;background-repeat:no-repeat;pointer-events:none;}
+
+/* The exact mechanism visible in the live DevTools captures.  IMPORTANT: mask-position
+   must NOT be !important, otherwise keyframes cannot animate it. */
+@-webkit-keyframes mask-play{from{-webkit-mask-position:100% 0}to{-webkit-mask-position:0 0}}
+@keyframes mask-play{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+
+/* Content images: no slide, no scale, no fade. JS adds .show; CSS sprite-mask performs
+   the entire reveal, exactly like production. */
+.img-box{opacity:1!important;filter:none!important;clip-path:none!important;transition:none!important;will-change:transform;}
+.img-box_body{
+  width:100%;height:100%;background-size:cover;background-position:center center;background-repeat:no-repeat;
+  clip-path:none!important;opacity:1!important;transform:none!important;filter:none!important;transition:none!important;
+  -webkit-mask-image:url("image-mask.7c442f7c.png");mask-image:url("image-mask.7c442f7c.png");
+  -webkit-mask-size:3000% 100%;mask-size:3000% 100%;
+  -webkit-mask-position:100% 0;mask-position:100% 0;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+}
+.show .img-box_body{
+  -webkit-animation:mask-play 1.4s steps(29,end) 0s 1 normal forwards running;
+  animation:mask-play 1.4s steps(29,end) 0s 1 normal forwards running;
+}
+.game .img-box_body{background-image:url("Game.568d44dd.jpg")!important;}
+.world .img-box_body{background-image:url("Walkers.32984d8e.jpg")!important;}
+.walkers .img-box_body{background-image:url("World.fde904b5.jpg")!important;}
+.text4 .img-box_body{background-image:url("Characters.947acc93.png")!important;}
+
+/* Production-like content composition. Art keeps the supplied source proportions; the
+   parallax wrapper alone is transformed by the untouched GSAP bundle. */
+.screen_content{position:relative;z-index:5;max-width:1460px;margin:0 auto;padding:58px 30px 70px;overflow:visible;transition:opacity .35s ease;}
+.screen_content.hidden{opacity:0;visibility:hidden;}
+.content-box{position:relative;height:535px;margin:0 auto -20px;overflow:visible;}
+.content-box:last-child{margin-bottom:0;}
+.text-box,.img-box{position:absolute;}
+.text-box{z-index:3;width:700px;max-width:49vw;padding:31px 34px 30px;background:linear-gradient(135deg,rgba(38,43,51,.94),rgba(30,34,42,.82));border:1px solid rgba(224,220,207,.34);box-shadow:0 14px 34px rgba(0,0,0,.18);opacity:0;transition:opacity .52s ease,transform .72s cubic-bezier(.2,.72,.12,1);}
+.content-box:nth-child(odd) .text-box{transform:translateX(-52px);}
+.content-box:nth-child(even) .text-box{transform:translateX(52px);}
+.text-box.active{opacity:1;transform:none!important;}
+.text-box h2{margin:0 0 17px;color:#fff;font:400 clamp(26px,2vw,37px)/1 Impact,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.01em;}
+.text-box p{margin:0 0 13px;color:#f2f1ed;font-size:17px;font-weight:700;line-height:1.17;letter-spacing:-.018em;text-shadow:0 1px 1px rgba(0,0,0,.34);}
+.text-box p:last-of-type{margin-bottom:0;}
+.game .text-box{left:1%;top:15px;width:49%;}.game .img-box{right:1%;top:0;width:min(714px,52vw);aspect-ratio:816/457;height:auto;}
+.world .img-box{left:0;top:125px;width:min(704px,52vw);aspect-ratio:1600/909;height:auto;}.world .text-box{right:0;top:150px;width:49%;}
+.walkers .text-box{left:7%;top:50px;width:49%;}.walkers .img-box{right:0;top:45px;width:min(692px,51vw);aspect-ratio:1240/717;height:auto;}
+.text4 .img-box{left:0;top:65px;width:min(703px,52vw);aspect-ratio:1600/910;height:auto;}.text4 .text-box{right:0;top:90px;width:49%;}
+
+/* Keep technical frame-line animation tied to .active. */
+.text-box .lines_top,.text-box .lines_bottom{transform:scaleX(0);transform-origin:center;transition:transform .72s ease .08s;}
+.text-box .lines_left,.text-box .lines_right{transform:scaleY(0);transform-origin:center;transition:transform .72s ease .08s;}
+.text-box.active .lines_top,.text-box.active .lines_bottom{transform:scaleX(1);}
+.text-box.active .lines_left,.text-box.active .lines_right{transform:scaleY(1);}
+
+/* BUTTONS
+   - .active reveals the coloured plate with the same 30-frame mask sprite.
+   - SVG path drawing happens ONLY on :hover, matching the live capture where only the
+     hovered YouTube button displays its icon. */
+.button{
+  --btn:#765b36;position:relative;isolation:isolate;overflow:visible!important;
+  min-width:136px;min-height:74px;display:flex;align-items:center;justify-content:center;
+  padding:18px 24px!important;background:transparent!important;border:1px solid rgba(240,235,220,.50)!important;
+  color:#fff;font-family:Impact,"Arial Narrow",sans-serif;font-size:19px;font-weight:400;line-height:1;text-transform:uppercase;letter-spacing:.015em;
+  opacity:0;transform:translateY(15px);transition:opacity .42s ease,transform .42s ease,filter .2s ease;text-shadow:0 2px 2px #0008;
+}
+.button.active{opacity:1;transform:none;}
+.button_youtube{--btn:#80613a}.button_alpha{--btn:#7c3c39}.button_steam{--btn:#347291}
+.button::before{
+  content:"";position:absolute;z-index:-2;inset:0;background:var(--btn);opacity:.76;
+  -webkit-mask-image:url("image-mask.7c442f7c.png");mask-image:url("image-mask.7c442f7c.png");
+  -webkit-mask-size:3000% 100%;mask-size:3000% 100%;
+  -webkit-mask-position:100% 0;mask-position:100% 0;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+}
+.button.active::before{-webkit-animation:mask-play 1.4s steps(29,end) forwards;animation:mask-play 1.4s steps(29,end) forwards;}
+.button:hover{filter:brightness(1.16);}
+.button_hover{position:absolute;z-index:-1;inset:0;opacity:0;background:rgba(255,255,255,.075);transition:opacity .18s ease;pointer-events:none;}
+.button:hover .button_hover{opacity:1;}
+
+.button svg{display:block!important;width:43px!important;height:43px!important;position:absolute!important;bottom:50%!important;left:18px!important;transform:translateY(50%)!important;overflow:visible;color:currentColor;pointer-events:none;}
+.button .path{fill:none!important;stroke:currentColor!important;stroke-width:1.25!important;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset .72s cubic-bezier(.22,.61,.36,1)!important;}
+.button:hover .path{stroke-dashoffset:0;}
+/* On non-hover the JS-written dash offset remains intact, so the icon disappears again. */
+
+.button .lines_top,.button .lines_bottom{transform:scaleX(0);transform-origin:center;transition:transform .62s cubic-bezier(.18,.72,.16,1) .04s;}
+.button .lines_left,.button .lines_right{transform:scaleY(0);transform-origin:center;transition:transform .62s cubic-bezier(.18,.72,.16,1) .04s;}
+.button.active .lines_top,.button.active .lines_bottom{transform:scaleX(1);}
+.button.active .lines_left,.button.active .lines_right{transform:scaleY(1);}
+
+/* Social links still draw on their production .active state. */
+.social-icons{opacity:0;transform:translateY(7px);transition:opacity .48s ease,transform .55s ease;}
+.social-icons.active{opacity:.9;transform:none;}
+.social-icons .path{fill:transparent!important;stroke:currentColor!important;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset 1.05s cubic-bezier(.22,.61,.36,1),fill .28s ease .75s;}
+.social-icons.active .path{stroke-dashoffset:0;fill:currentColor!important;}
+
+/* Final scene: use the original MP4 with screen blending, exactly centered. No synthetic
+   dark overlay and no negative z-index, so wheel-up remains available. */
+.screen_last{position:relative;height:100vh;min-height:650px;outline:none;}
+.screen_last__out-box{position:fixed;z-index:25;left:50%;transform:translateX(-50%);width:min(1000px,94vw);display:flex;flex-direction:column;align-items:center;transition:opacity .45s ease,visibility .45s ease;pointer-events:none;}
+.screen_last__out-box a{pointer-events:auto;}
+.screen_last__out-box.logo-wrapper{top:15vh;height:74vh;justify-content:space-between;}
+#logo-video{display:block;width:min(760px,65vw);height:auto;max-height:58vh;object-fit:contain;mix-blend-mode:screen!important;filter:brightness(1.15) contrast(1.05);background:transparent!important;pointer-events:none;align-self:center;}
+.screen_last__logo{display:flex;align-items:center;justify-content:center;gap:44px;width:100%;padding-bottom:2vh;white-space:nowrap;}
+.screen_last__logo a,.screen_last__logo span{pointer-events:auto;}
+.screen_last__logo img{height:58px;width:auto;max-width:230px;filter:brightness(0) invert(1);opacity:.82;}
+.screen_last__out-box.for-buttons{top:64vh;}
+.screen_last__out-box.for-buttons .buttons_wrapper{gap:44px;pointer-events:auto;}
+.screen_last__out-box.for-buttons .button{min-width:150px;}
+
+/* Explicitly cancel the old reconstructed final darkener. */
+.ScrollSmoother-wrapper.back::after{content:none!important;background:none!important;}
+
+@media(max-width:1100px){
+  .screen_content{padding:42px 18px 65px}.content-box{height:500px;margin-bottom:5px}
+  .text-box{width:52%;max-width:none;padding:25px}.text-box p{font-size:15px;line-height:1.21}.text-box h2{font-size:28px}
+  .game .img-box{width:min(714px,54vw)}.world .img-box{width:min(704px,54vw)}.walkers .img-box{width:min(692px,53vw)}.text4 .img-box{width:min(703px,54vw)}
+}
+@media(max-width:800px){
+  .screen_content{padding:28px 12px 55px}.content-box{height:auto;min-height:720px;margin:0 0 -35px;display:flex;flex-direction:column;justify-content:center}
+  .img-box,.text-box,.game .img-box,.game .text-box,.world .img-box,.world .text-box,.walkers .img-box,.walkers .text-box,.text4 .img-box,.text4 .text-box{position:relative;left:auto;right:auto;top:auto;width:100%;max-width:none}
+  .img-box,.game .img-box,.world .img-box,.walkers .img-box,.text4 .img-box{height:auto;order:1;margin:0 auto}
+  .text-box,.game .text-box,.world .text-box,.walkers .text-box,.text4 .text-box{order:2;width:calc(100% - 18px);margin:-24px 9px 0;padding:22px 19px;background:rgba(27,31,39,.90)}
+  .content-box:nth-child(odd) .text-box,.content-box:nth-child(even) .text-box{transform:translateY(35px)}
+  .text-box p{font-size:14px;line-height:1.24}.text-box h2{font-size:25px;margin-bottom:12px}
+  .button{min-height:54px;padding:12px 9px!important;font-size:13px;}.button svg{left:10px!important;width:37px!important;height:37px!important;}
+  .screen_last__out-box.logo-wrapper{top:14svh;height:72svh}.screen_last__out-box.for-buttons{top:61svh;width:96vw}.screen_last__out-box.for-buttons .buttons_wrapper{gap:10px}
+  #logo-video{width:95vw;max-height:48svh}.screen_last__logo{gap:15px;width:92vw;flex-wrap:wrap}.screen_last__logo img{height:34px;max-width:29vw}
+}
+@media(max-width:520px){.content-box{min-height:640px;margin-bottom:-20px}.text-box p{font-size:13px}.text-box h2{font-size:23px}.button{font-size:11px;padding-inline:5px!important}.social-icons{display:none}}
+
+
+/* === Fidelity v8: final live-reference alignment === */
+/* Windows has Arial Narrow; put it first to match the live condensed labels. */
+.button{font-family:"Arial Narrow",Impact,"Roboto Condensed",Arial,sans-serif!important;font-weight:700!important;}
+.button:hover{text-indent:28px;transition:opacity .42s ease,transform .42s ease,filter .2s ease,text-indent .18s ease;}
+
+/* Slightly denser, but not muddy, live-like plates. */
+.button::before{opacity:.82;}
+
+/* Production full-height reference: visible SAND is centered, buttons at ~60.5vh,
+   studio marks at ~84vh. The VP9 alpha source itself is left-heavy, so shift the
+   video element by 11.2% of its own width after flex centering. */
+.screen_last__out-box.logo-wrapper{top:12vh!important;height:80vh!important;}
+#logo-video{
+  width:min(840px,70vw,120vh)!important;max-height:60vh!important;
+  transform:translateX(11.2%)!important;
+  mix-blend-mode:normal!important;filter:none!important;
+}
+.screen_last__out-box.for-buttons{top:60.5vh!important;}
+.screen_last__logo{padding-bottom:2vh!important;gap:44px!important;}
+.screen_last__logo img{height:52px!important;max-width:220px!important;opacity:.78!important;}
+
+@media(max-width:800px){
+  .button:hover{text-indent:20px;}
+  .screen_last__out-box.logo-wrapper{top:10svh!important;height:82svh!important;}
+  #logo-video{width:96vw!important;max-height:50svh!important;transform:translateX(11.2%)!important;}
+  .screen_last__out-box.for-buttons{top:60svh!important;}
+  .screen_last__logo img{height:34px!important;max-width:29vw!important;}
+}
+
+
+/* === Fidelity v9: production-state comparison corrections === */
+/* Icons are visible in the settled production state. Hover replays the stroke drawing
+   without making the icon disappear after mouseout. Path lengths are provided by the
+   small local bridge after the untouched production bundle initializes them. */
+@keyframes button-icon-redraw{
+  from{stroke-dashoffset:var(--sand-path-length,120px)}
+  to{stroke-dashoffset:0}
+}
+.button .path{
+  stroke-dashoffset:0;
+  transition:none!important;
+}
+.button:hover .path{
+  animation:button-icon-redraw .72s cubic-bezier(.22,.61,.36,1) both!important;
+}
+
+/* Final live-reference correction: the alpha video contains transparent padding and its
+   visible SAND art is left-heavy. Keep the visible art centered, ~6% smaller and ~2.5vh
+   higher than v8. */
+#logo-video{
+  width:min(800px,67vw,115vh)!important;
+  transform:translate(11.2%,-2.5vh)!important;
+}
+@media(max-width:800px){
+  #logo-video{width:92vw!important;max-height:48svh!important;transform:translate(11.2%,-1.5svh)!important;}
+}
+
+
+/* v9.1 visual comparison correction */
+.button{padding:18px 18px 18px 58px!important;}
+.button:hover{text-indent:0!important;}
+#logo-video{width:min(820px,68.5vw,118vh)!important;transform:translate(11.2%,-2.2vh)!important;}
+@media(max-width:800px){
+ .button{padding:12px 8px 12px 46px!important;}
+ #logo-video{width:94vw!important;transform:translate(11.2%,-1.5svh)!important;}
+}
+
+/* v9.2: hover drawing is driven by WAAPI in local bridge so it reliably replays from full dash length. */
+.button:hover .path{animation:none!important;}
+
+
+/* === Fidelity v10: final production-match corrections === */
+/* Production content advances roughly one block every ~435px at desktop. Keeping this
+   geometry is important because the untouched GSAP frame sequence is driven by page scroll. */
+@media(min-width:801px){
+  .content-box{height:438px!important;margin-bottom:0!important;}
+  .game .text-box{top:8px!important}.game .img-box{top:0!important}
+  .world .img-box{top:62px!important}.world .text-box{top:86px!important}
+  .walkers .text-box{top:30px!important}.walkers .img-box{top:22px!important}
+  .text4 .img-box{top:34px!important}.text4 .text-box{top:55px!important}
+}
+
+/* Live buttons use the noisy production plate under the same 30-frame reveal mask.
+   Keep the colors muted/light enough to let the scene breathe through, as on production. */
+.button::before{
+  opacity:.72!important;
+  background-color:var(--btn)!important;
+  background-image:url("bg-for-button.0f51a478.png")!important;
+  background-size:cover!important;
+  background-blend-mode:soft-light!important;
+}
+.button_youtube{--btn:#65563f!important}.button_alpha{--btn:#653f40!important}.button_steam{--btn:#355f73!important}
+.button:hover{filter:brightness(1.10)!important}
+.button_hover{background:rgba(255,255,255,.055)!important}
+
+/* Idle icon stays fully visible. JS below replays a true stroke drawing only on hover. */
+.button .path{stroke-dashoffset:0;animation:none!important;transition:none!important;}
+.button:hover .path{animation:none!important;}
+
+/* The final overlay must not darken or capture the smoother. Brighten only the terminal
+   sequence slightly; this selector is active only while the production JS has set .back. */
+.ScrollSmoother-wrapper.back ~ #frame-sequence{filter:brightness(1.08) saturate(1.01)!important;}
+.ScrollSmoother-wrapper.back ~ .frame-end{filter:brightness(1.08) saturate(1.01)!important;}
+.screen_last__out-box{background:transparent!important;}
+
+/* Keep the visible alpha-video art centered. */
+#logo-video{width:min(800px,67vw,115vh)!important;transform:translate(11.2%,-2.2vh)!important;filter:none!important;mix-blend-mode:normal!important;}
+@media(max-width:800px){#logo-video{width:92vw!important;transform:translate(11.2%,-1.5svh)!important;}}
+
+/* === Fidelity v11 === */
+@media(min-width:801px){.content-box{height:390px!important}}
+.button .path{stroke-dashoffset:0;}
+
+.button .path{stroke-dashoffset:0;}
+
+/* === Fidelity v12 hover-draw cascade fix === */
+
+
+/* === Fidelity v13: hover SVG replay verified via CSS keyframes === */
+@keyframes sand-button-hover-draw{from{stroke-dashoffset:var(--sand-len,120px)}to{stroke-dashoffset:0}}
+.button .path{stroke-dashoffset:0;animation:none!important;}
+.button.sand-drawing .path{animation:sand-button-hover-draw .65s cubic-bezier(.22,.61,.36,1) both!important;}
+
+
+/* === Fidelity v14: live-reference corrections (2026-10-04) === */
+/* Language switch: production has a dark technical panel, not two floating pills. */
+.lang{
+  right:0!important;top:var(--banner-h)!important;
+  padding:12px 14px 13px 48px!important;
+  min-width:155px!important;
+  background:rgba(22,19,16,.82)!important;
+  border-bottom:1px dashed rgba(220,213,196,.28)!important;
+  box-shadow:none!important;
+}
+.lang-wrap{gap:10px!important;justify-content:flex-end!important;}
+.lang-btn{
+  min-width:38px!important;padding:5px 9px!important;
+  border:1px solid rgba(255,255,255,.78)!important;border-radius:5px!important;
+  background:rgba(18,18,18,.78)!important;color:#f7f4ec!important;
+  box-shadow:none!important;font-size:16px!important;line-height:1!important;
+}
+.lang-btn.active{background:#f3f0e8!important;color:#161616!important;border-color:#fff!important;}
+
+/* Buttons: lighter, more transparent production-like paint plates. */
+.button::before{
+  opacity:.58!important;
+  background-image:url("bg-for-button.0f51a478.png")!important;
+  background-size:cover!important;
+  background-blend-mode:soft-light!important;
+}
+.button_youtube{--btn:#9a7749!important}.button_alpha{--btn:#8d4b4e!important}.button_steam{--btn:#3e7c9a!important}
+.button:hover{filter:brightness(1.08)!important}
+.button_hover{background:rgba(255,255,255,.045)!important}
+
+/* Button icons stay visible at rest; hover only replays the drawing. */
+.button svg{opacity:1!important;visibility:visible!important;display:block!important;}
+.button .path{
+  opacity:1!important;visibility:visible!important;
+  fill:transparent!important;stroke:currentColor!important;stroke-width:1.55!important;
+  stroke-dashoffset:0;
+}
+.button.sand-drawing .path{stroke-dashoffset:0!important;}
+
+/* Partner logos: use the original SVG files at production-like individual proportions. */
+.screen_last__logo{gap:34px!important;padding-bottom:0!important;align-items:center!important;}
+.screen_last__logo img{height:auto!important;max-width:none!important;filter:none!important;opacity:.90!important;}
+.screen_last__logo_towerhaus img{width:190px!important;}
+.screen_last__logo_hologryph img{width:215px!important;}
+.screen_last__logo_tinybuild img{width:155px!important;}
+.screen_last__out-box.logo-wrapper{top:12.5vh!important;height:75vh!important;}
+.screen_last__out-box.for-buttons{top:60.5vh!important;}
+
+/* Content art uses the production 30-frame sprite reveal. Keep art visible after reveal. */
+.img-box_body{
+  -webkit-mask-image:url("image-mask.7c442f7c.png")!important;mask-image:url("image-mask.7c442f7c.png")!important;
+  -webkit-mask-size:3000% 100%!important;mask-size:3000% 100%!important;
+  -webkit-mask-position:100% 0;mask-position:100% 0;
+  -webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;
+}
+.content-box.show .img-box_body{
+  -webkit-animation:mask-play 1.4s steps(29,end) forwards!important;
+  animation:mask-play 1.4s steps(29,end) forwards!important;
+}
+
+/* Final overlay must stay above the sequence but never capture scrolling. */
+.screen_last__out-box{pointer-events:none!important;}
+.screen_last__out-box a{pointer-events:auto!important;}
+
+@media(max-width:800px){
+  .lang{top:0!important;right:0!important;padding:9px 9px 10px 25px!important;min-width:118px!important;}
+  .lang-wrap{gap:7px!important}.lang-btn{min-width:32px!important;font-size:13px!important;padding:4px 7px!important;}
+  .screen_last__logo{gap:14px!important;}
+  .screen_last__logo_towerhaus img{width:29vw!important;max-width:150px!important;}
+  .screen_last__logo_hologryph img{width:31vw!important;max-width:165px!important;}
+  .screen_last__logo_tinybuild img{width:23vw!important;max-width:120px!important;}
+}

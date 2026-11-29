@@ -1,0 +1,49 @@
+/* Multi-language controls for the local, serverless build. */
+.lang {
+  max-width: min(420px, calc(100vw - 16px));
+}
+
+.lang-wrap {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: flex-end !important;
+  gap: 7px !important;
+}
+
+.lang-btn {
+  appearance: none;
+  cursor: pointer;
+  font: inherit;
+  text-transform: uppercase !important;
+}
+
+.lang-btn:hover {
+  border-color: #fff !important;
+  background: rgba(245, 242, 234, .14) !important;
+}
+
+.lang-btn.active,
+.lang-btn.active:hover {
+  background: #f3f0e8 !important;
+  color: #161616 !important;
+}
+
+.button-label {
+  display: inline;
+}
+
+@media (max-width: 800px) {
+  .lang {
+    max-width: min(280px, calc(100vw - 8px));
+  }
+
+  .lang-wrap {
+    gap: 5px !important;
+  }
+
+  .lang-btn {
+    min-width: 30px !important;
+    padding: 4px 6px !important;
+    font-size: 12px !important;
+  }
+}
